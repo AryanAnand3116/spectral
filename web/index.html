@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral AST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4"/><circle cx="21" cy="7" r="4"/><circle cx="7" cy="21" r="4"/><circle cx="21" cy="21" r="4" fill="currentColor"/></g></svg>
+    <span>Spectral AST</span>
+  </div>
+  <nav class="views" aria-label="Views">
+    <button class="view-tab" data-view="isolates" aria-current="page">Isolates</button>
+    <button class="view-tab" data-view="validation">Validation</button>
+  </nav>
+  <p class="caveat">Research prototype. Calls are not validated for patient care; confirm with conventional AST.</p>
+</header>
+
+<main>
+  <!-- Isolates -->
+  <section id="view-isolates" class="view">
+    <aside class="worklist">
+      <div class="worklist-head">
+        <h2>Worklist</h2>
+        <p id="worklist-meta" class="quiet"></p>
+        <label class="field">
+          <span>Species</span>
+          <select id="species-filter"></select>
+        </label>
+      </div>
+      <ul id="worklist" class="worklist-items" role="listbox" aria-label="Isolates"></ul>
+      <div id="dropzone" class="dropzone">
+        <p><strong>Load a spectrum file</strong></p>
+        <p class="quiet">Text with m/z and intensity per line, or a DRIAMS 6,000-bin file.</p>
+        <label class="button">Choose file<input id="file-input" type="file" accept=".txt,.csv,.tsv,text/plain" hidden></label>
+      </div>
+    </aside>
+
+    <article id="case" class="case" aria-live="polite">
+      <div class="empty">
+        <h1>Choose an isolate from the worklist</h1>
+        <p>The worklist holds isolates from patients the models never trained on, so each call can be checked against the lab's AST result.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Validation -->
+  <section id="view-validation" class="view" hidden>
+    <aside class="worklist run-controls">
+      <div class="worklist-head">
+        <h2>Experiment runs</h2>
+        <label class="field"><span>Run</span><select id="run-select"></select></label>
+        <label class="field"><span>Task</span><select id="task-select"></select></label>
+        <label class="field"><span>Test set</span><select id="eval-select"></select></label>
+        <label class="field"><span>Seed</span><select id="seed-select"></select></label>
+      </div>
+      <p id="run-note" class="quiet run-note"></p>
+    </aside>
+    <article class="case" id="validation"></article>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
